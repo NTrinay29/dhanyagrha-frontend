@@ -677,8 +677,9 @@ async function fetchPrediction() {
 
   try {
     const res = await fetch(
-      `http://127.0.0.1:8000/predict?crop=${encodeURIComponent(crop)}&months=${months}`
-    );
+  `${API_BASE}/predict?crop=${encodeURIComponent(crop)}&months=${months}`
+);
+
     if (!res.ok) throw new Error("Prediction failed");
 
     const data = await res.json();
